@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter From Your Chamkadar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Alex+Brush&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: #2c1810;
+            background-image: 
+                radial-gradient(ellipse at top, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(101, 67, 33, 0.2) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Vintage ambient light */
+        .ambient-light {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 220, 180, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            animation: ambientMove 20s infinite alternate;
+        }
+
+        @keyframes ambientMove {
+            0% { top: 10%; left: 10%; }
+            25% { top: 20%; left: 80%; }
+            50% { top: 70%; left: 70%; }
+            75% { top: 80%; left: 20%; }
+            100% { top: 10%; left: 10%; }
+        }
+
+        /* Floating dust particles */
+        .dust {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 240, 220, 0.4);
+            border-radius: 50%;
+            animation: dustFloat 15s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes dustFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .letter-wrapper {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            perspective: 1500px;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-top: 150px solid #d4a574;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+            animation: flapOpen 2s ease-out forwards;
+            transform-origin: bottom center;
+            z-index: 10;
+        }
+
+        @keyframes flapOpen {
+            0% {
+                transform: translateX(-50%) rotateX(0deg);
+            }
+            100% {
+                transform: translateX(-50%) rotateX(-120deg);
+            }
+        }
+
+        .container {
+            background: #f4e8d8;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 69, 19, 0.03) 2px, rgba(139, 69, 19, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 69, 19, 0.03) 2px, rgba(139, 69, 19, 0.03) 4px),
+                linear-gradient(to bottom, #f9f3e8 0%, #f4e8d8 50%, #efe0cc 100%);
+            border: 1px solid #c9a87c;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 100px rgba(255, 255, 255, 0.1),
+                0 0 0 12px #d4a574,
+                0 0 0 13px #8b6f47;
+            padding: 80px 70px;
+            position: relative;
+            animation: letterUnfold 2.5s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes letterUnfold {
+            0% {
+                transform: scale(0.7) rotateX(-15deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.05) rotateX(2deg);
+            }
+            100% {
+                transform: scale(1) rotateX(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Paper texture overlay */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Vintage stains */
+        .stain {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            animation: stainPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes stainPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+
+        .stain.s1 { top: 15%; right: 10%; width: 120px; height: 80px; animation-delay: 0s; }
+        .stain.s2 { bottom: 20%; left: 8%; width: 90px; height: 90px; animation-delay: 1s; }
+        .stain.s3 { top: 60%; right: 15%; width: 60px; height: 70px; animation-delay: 2s; }
+
+        /* Wax seal */
+        .wax-seal {
+            position: absolute;
+            top: -40px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #8b0000 0%, #650000 70%, #4a0000 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 5px 15px rgba(139, 0, 0, 0.6),
+                inset 0 2px 5px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: rgba(0, 0, 0, 0.3);
+            animation: sealGlow 3s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes sealGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 5px 15px rgba(139, 0, 0, 0.6),
+                    inset 0 2px 5px rgba(255, 255, 255, 0.2),
+                    inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 5px 25px rgba(139, 0, 0, 0.9),
+                    0 0 30px rgba(139, 0, 0, 0.4),
+                    inset 0 2px 5px rgba(255, 255, 255, 0.3),
+                    inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #3d1f0f;
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-family: 'Alex Brush', cursive;
+            font-weight: 400;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 2px 3px rgba(61, 31, 15, 0.2));
+            animation: inkBleed 3s ease-out;
+        }
+
+        @keyframes inkBleed {
+            0% {
+                opacity: 0;
+                filter: blur(3px) drop-shadow(0 2px 3px rgba(61, 31, 15, 0.2));
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0) drop-shadow(0 2px 3px rgba(61, 31, 15, 0.2));
+            }
+        }
+
+        .ornament {
+            text-align: center;
+            color: #8b6f47;
+            font-size: 1.8em;
+            margin: 20px 0 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.6;
+            animation: ornamentFade 2s ease-in;
+        }
+
+        @keyframes ornamentFade {
+            from { opacity: 0; }
+            to { opacity: 0.6; }
+        }
+
+        .letter-content {
+            line-height: 2.2;
+            color: #2d1810;
+            font-size: 1.15em;
+            text-align: justify;
+            text-indent: 3em;
+            animation: writeText 4s ease-out;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        @keyframes writeText {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Highlight love words organically */
+        .love-word {
+            position: relative;
+            display: inline;
+            color: #8b0000;
+            font-weight: 700;
+            animation: heartbeat 2s ease-in-out infinite;
+            text-shadow: 0 0 1px rgba(139, 0, 0, 0.3);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+                color: #8b0000;
+            }
+            50% {
+                transform: scale(1.05);
+                color: #a01010;
+            }
+        }
+
+        .love-word::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.3), transparent);
+            animation: underlineGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes underlineGlow {
+            0%, 100% {
+                opacity: 0.3;
+                height: 2px;
+            }
+            50% {
+                opacity: 0.8;
+                height: 3px;
+            }
+        }
+
+        /* Ink drops on special words */
+        .special-word {
+            position: relative;
+            display: inline;
+            font-style: italic;
+            color: #4a2610;
+        }
+
+        .special-word::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 50%;
+            top: -8px;
+            left: 50%;
+            animation: inkDrop 4s ease-in-out infinite;
+        }
+
+        @keyframes inkDrop {
+            0%, 100% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(3px) scale(1);
+                opacity: 0.6;
+            }
+        }
+
+        .signature-container {
+            margin-top: 60px;
+            text-align: right;
+            position: relative;
+        }
+
+        .signature {
+            font-family: 'Kaushan Script', cursive;
+            color: #2d1810;
+            font-size: 2em;
+            animation: signWrite 5s ease-out;
+            filter: drop-shadow(0 1px 2px rgba(45, 24, 16, 0.2));
+            display: inline-block;
+            position: relative;
+        }
+
+        @keyframes signWrite {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+                filter: blur(2px) drop-shadow(0 1px 2px rgba(45, 24, 16, 0.2));
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0) drop-shadow(0 1px 2px rgba(45, 24, 16, 0.2));
+            }
+        }
+
+        /* Ink splatter near signature */
+        .ink-splatter {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #2d1810;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: splatterAppear 3s ease-out forwards;
+        }
+
+        @keyframes splatterAppear {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+        }
+
+        /* Breathing effect on container */
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.005);
+            }
+        }
+
+        .container {
+            animation: letterUnfold 2.5s ease-out, breathe 8s ease-in-out 3s infinite;
+        }
+
+        /* Candlelight flicker */
+        .candle-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            animation: flicker 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+            50% {
+                opacity: 0.9;
+                transform: translate(-50%, -50%) scale(0.98);
+            }
+            75% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(1.02);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 60px 40px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .letter-content {
+                font-size: 1.05em;
+                line-height: 2;
+            }
+
+            .envelope-flap {
+                border-left: 200px solid transparent;
+                border-right: 200px solid transparent;
+                border-top: 120px solid #d4a574;
+            }
+
+            .wax-seal {
+                width: 60px;
+                height: 60px;
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 50px 30px;
+            }
+
+            h1 {
+                font-size: 2em;
+                letter-spacing: 1px;
+            }
+
+            .letter-content {
+                font-size: 1em;
+                line-height: 1.9;
+                text-indent: 2em;
+            }
+
+            .signature {
+                font-size: 1.6em;
+            }
+
+            .envelope-flap {
+                border-left: 150px solid transparent;
+                border-right: 150px solid transparent;
+                border-top: 90px solid #d4a574;
+                top: -60px;
+            }
+
+            .wax-seal {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+                top: -30px;
+                right: 40px;
+            }
+        }
+
+        ::selection {
+            background: rgba(139, 0, 0, 0.2);
+            color: #2d1810;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient light -->
+    <div class="ambient-light"></div>
+    <div class="candle-glow"></div>
+
+    <!-- Dust particles -->
+    <div id="dust-container"></div>
+
+    <div class="letter-wrapper">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">♥</div>
+        
+        <div class="container">
+            <!-- Vintage stains -->
+            <div class="stain s1"></div>
+            <div class="stain s2"></div>
+            <div class="stain s3"></div>
+
+            <h1>My Dearest Love</h1>
+            <div class="ornament">❧ ❧ ❧</div>
+
+            <div class="letter-content" id="letterText">
+                <p>Before you came into my life it was just passing by, every day felt the same, i didnt wanted to wake up the next morning, there was nothing i looked forward too. But after you came into my life, i started hoping tht i wake up the next day too, hoping to text you again. I didnt realise it at first but i was waiting for your texts, hoping that you would come back and you did and then the day came when i confessed, it was a risk but it was worth it. And im grateful tht you accepted. I lovee you so much. The way you show you care, the way you talk, the way you bully me. For the first time ever, i didnt wanted to be alone. I love your goofiness, i lovee every single bit of you. Your cuteness overloads my heart. I cant describe this feeling. But i can say one thing for sure, people dont lie about the way love feels. It feels magical, something out of this world. I loveee youuu so muchhh. Muahhhh</p>
+            </div>
+
+            <div class="signature-container">
+                <!-- Ink splatters -->
+                <div class="ink-splatter" style="bottom: 15px; right: 120px; animation-delay: 4s;"></div>
+                <div class="ink-splatter" style="bottom: 25px; right: 95px; width: 4px; height: 4px; animation-delay: 4.2s;"></div>
+                <div class="ink-splatter" style="bottom: 10px; right: 140px; width: 5px; height: 5px; animation-delay: 4.5s;"></div>
+                
+                <div class="signature">
+                    ──── your chamkadar ────
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create dust particles
+        function createDust() {
+            const dustContainer = document.getElementById('dust-container');
+            const dust = document.createElement('div');
+            dust.className = 'dust';
+            dust.style.left = Math.random() * 100 + 'vw';
+            dust.style.animationDelay = Math.random() * 15 + 's';
+            dust.style.animationDuration = (Math.random() * 10 + 12) + 's';
+            dustContainer.appendChild(dust);
+
+            setTimeout(() => {
+                dust.remove();
+            }, 25000);
+        }
+
+        // Initialize dust
+        for (let i = 0; i < 30; i++) {
+            createDust();
+        }
+        setInterval(createDust, 1000);
+
+        // Organically highlight love-related words
+        const loveWords = [
+            'love', 'lovee', 'loveee', 'loving', 'loved',
+            'heart', 'care', 'grateful', 'magical',
+            'hoping', 'confessed', 'accepted'
+        ];
+
+        const specialWords = [
+            'goofiness', 'cuteness', 'every single bit',
+            'magical', 'chamkadar', 'Muahhhh'
+        ];
+
+        function highlightWords() {
+            const letterText = document.getElementById('letterText');
+            let html = letterText.innerHTML;
+
+            // Highlight love words
+            loveWords.forEach(word => {
+                const regex = new RegExp(`\\b(${word})\\b`, 'gi');
+                html = html.replace(regex, '<span class="love-word">$1</span>');
+            });
+
+            // Highlight special words
+            specialWords.forEach(word => {
+                const regex = new RegExp(`(${word})`, 'gi');
+                html = html.replace(regex, '<span class="special-word">$1</span>');
+            });
+
+            letterText.innerHTML = html;
+        }
+
+        // Wait for animation to complete before highlighting
+        setTimeout(highlightWords, 2000);
+
+        // Subtle parallax on mouse move
+        let mouseX = 0;
+        let mouseY = 0;
+        let currentX = 0;
+        let currentY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 100;
+            mouseY = (e.clientY - window.innerHeight / 2) / 100;
+        });
+
+        function animate() {
+            currentX += (mouseX - currentX) * 0.1;
+            currentY += (mouseY - currentY) * 0.1;
+            
+            const wrapper = document.querySelector('.letter-wrapper');
+            wrapper.style.transform = `translate(${currentX}px, ${currentY}px) rotateY(${currentX * 0.5}deg) rotateX(${-currentY * 0.5}deg)`;
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Mobile tilt effect
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', (e) => {
+                const wrapper = document.querySelector('.letter-wrapper');
+                const tiltX = e.gamma / 10; // -90 to 90
+                const tiltY = e.beta / 10;  // -180 to 180
+                wrapper.style.transform = `rotateY(${tiltX}deg) rotateX(${-tiltY}deg)`;
+            });
+        }
+
+        // Random ink drops appear over time
+        setInterval(() => {
+            const container = document.querySelector('.container');
+            const inkDrop = document.createElement('div');
+            inkDrop.style.position = 'absolute';
+            inkDrop.style.width = (Math.random() * 3 + 2) + 'px';
+            inkDrop.style.height = (Math.random() * 3 + 2) + 'px';
+            inkDrop.style.background = 'rgba(45, 24, 16, 0.15)';
+            inkDrop.style.borderRadius = '50%';
+            inkDrop.style.left = Math.random() * 100 + '%';
+            inkDrop.style.top = Math.random() * 100 + '%';
+            inkDrop.style.pointerEvents = 'none';
+            inkDrop.style.animation = 'inkDrop 3s ease-out forwards';
+            container.appendChild(inkDrop);
+
+            setTimeout(() => inkDrop.remove(), 3000);
+        }, 8000);
+    </script>
+</body>
+</html>
